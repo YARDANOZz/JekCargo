@@ -1,0 +1,119 @@
+========================================================================
+PANDUAN INSTALASI PROJECT JEKCARGO
+Platform Visibilitas & Pelacakan Pengiriman Global (Laravel 10)
+========================================================================
+
+1. PRASYARAT SISTEM
+-------------------
+Pastikan perangkat Anda sudah terpasang:
+- PHP >= 8.1 (dengan ekstensi standar Laravel: pdo_mysql, mbstring, openssl, tokenizer, xml, ctype, json, curl)
+- Composer (https://getcomposer.org/)
+- MySQL / MariaDB (misalnya melalui Laragon atau XAMPP)
+- Git (opsional, jika melakukan clone dari GitHub)
+
+Catatan: Tampilan frontend menggunakan Tailwind CSS, Leaflet.js, Chart.js,
+Alpine.js, dan FontAwesome melalui CDN, sehingga TIDAK memerlukan Node.js / npm build.
+
+
+2. MENDAPATKAN KODE PROJECT
+---------------------------
+Jika mengambil dari repository GitHub:
+  git clone https://github.com/YARDANOZz/JekCargo.git
+  cd JekCargo
+
+Atau jika menggunakan folder project langsung, buka terminal dan arahkan ke direktori project:
+  cd d:\laragon\www\JekCargo
+
+
+3. INSTALASI DEPENDENSI PHP
+---------------------------
+Jalankan perintah berikut untuk mengunduh seluruh package Laravel di folder vendor/:
+  composer install
+
+
+4. KONFIGURASI ENVIRONMENT (.env)
+---------------------------------
+Salin file .env.example menjadi .env:
+  - Windows (Command Prompt): copy .env.example .env
+  - PowerShell / Linux / Mac: cp .env.example .env
+
+Generate application key Laravel:
+  php artisan key:generate
+
+Buka file .env dan sesuaikan konfigurasi aplikasi serta database MySQL Anda:
+  APP_NAME="JekCargo"
+  APP_ENV=local
+  APP_DEBUG=true
+  APP_URL=http://localhost:8000
+
+  DB_CONNECTION=mysql
+  DB_HOST=127.0.0.1
+  DB_PORT=3306
+  DB_DATABASE=jekcargo
+  DB_USERNAME=root
+  DB_PASSWORD=
+
+
+5. MEMBUAT DATABASE MYSQL
+-------------------------
+Pastikan layanan MySQL/Laragon sudah berjalan, lalu buat database kosong bernama `jekcargo`
+melalui phpMyAdmin, HeidiSQL, atau terminal MySQL:
+  CREATE DATABASE jekcargo CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+
+6. MIGRASI & SEED DATA DEMO
+---------------------------
+Jalankan migrasi tabel beserta seeder data awal (operator, lokasi pelabuhan,
+pengguna demo, pengiriman contoh, event pelacakan, dan pengaturan sistem):
+  php artisan migrate --seed
+
+(Opsional) Jika ingin mengulang database dari awal:
+  php artisan migrate:fresh --seed
+
+
+7. MENJALANKAN APLIKASI
+-----------------------
+Cara A — Menggunakan server bawaan Laravel:
+  php artisan serve
+Lalu buka browser dan akses:
+  http://127.0.0.1:8000
+
+Cara B — Menggunakan Laragon (Windows):
+  Pastikan project berada di folder laragon\www\JekCargo dan jalankan Laragon ("Start All").
+  Akses melalui browser:
+  http://jekcargo.test   (atau http://localhost/JekCargo/public)
+
+
+8. AKUN DEMO & DATA PELACAKAN
+-----------------------------
+Setelah menjalankan seeder, Anda dapat masuk menggunakan akun berikut:
+- Admin:
+  Email    : admin@jekcargo.com
+  Password : password123
+
+- Operator Logistik:
+  Email    : operator@jekcargo.com
+  Password : password123
+
+- Pelanggan (Customer):
+  Email    : customer@jekcargo.com
+  Password : password123
+
+Contoh Nomor Pelacakan Publik (tersedia di halaman utama):
+- JKC-2024-001 s/d JKC-2024-006
+
+
+9. MENJALANKAN PENGUJIAN (TESTING)
+----------------------------------
+Untuk memverifikasi seluruh fitur berjalan dengan baik, jalankan:
+  php artisan test
+
+Catatan: Pengujian fitur menggunakan koneksi database sesuai konfigurasi .env (MySQL).
+
+
+10. CATATAN INTEGRASI EKSTERNAL
+-------------------------------
+- Peta Rute: Menggunakan Leaflet.js + OpenStreetMap (membutuhkan koneksi internet untuk memuat tile peta).
+- Cuaca Pelabuhan: Menggunakan Open-Meteo API (gratis tanpa API key, membutuhkan koneksi internet; memiliki fallback jika offline).
+- REST API: Endpoint tersedia di /api/... menggunakan autentikasi Laravel Sanctum.
+========================================================================
